@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar Monitor · Balance</title>
+  <link rel="stylesheet" href="vendor/uPlot.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Solar</h1>
+    <nav><a href="./">Now</a><a href="history.html" data-keep-range>History</a><a href="balance.html" aria-current="page">Balance</a></nav>
+    <span id="status" class="status"></span>
+  </header>
+
+  <main>
+    <form class="filters" id="filters" aria-label="Date range">
+      <div class="presets" role="group" aria-label="Presets">
+        <button type="button" data-preset="today">Today</button>
+        <button type="button" data-preset="yesterday">Yesterday</button>
+        <button type="button" data-preset="7">7 days</button>
+        <button type="button" data-preset="30">30 days</button>
+        <button type="button" data-preset="month">This month</button>
+        <button type="button" data-preset="year">This year</button>
+      </div>
+      <label>From <input type="date" id="from" required></label>
+      <label>To <input type="date" id="to" required></label>
+      <label>Charts show <select id="measure"></select></label>
+    </form>
+
+    <p class="intro">How the three phases compare: each inverter powers one phase, and its panels feed its own inverter.</p>
+
+    <section class="card" aria-labelledby="share-title">
+      <h2 id="share-title">Each phase's share</h2>
+      <p class="chart-sub" id="share-sub"></p>
+      <div class="legend" id="legend"></div>
+      <div id="shares" class="shares"></div>
+    </section>
+
+    <section class="card chart-card" aria-labelledby="day-title" id="day-card">
+      <h2 id="day-title">–</h2>
+      <p class="chart-sub" id="day-sub"></p>
+      <div id="daychart" class="hchart"></div>
+      <div class="tooltip" id="tip" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="profile-title">
+      <h2 id="profile-title">–</h2>
+      <p class="chart-sub" id="profile-sub"></p>
+      <div id="profile" class="hchart"></div>
+    </section>
+
+    <section class="card" aria-labelledby="inv-title">
+      <h2 id="inv-title">Per inverter, for the period</h2>
+      <div class="scroll"><table id="invtable"></table></div>
+      <p class="note">kWh. Each grid figure is that phase's own: the meter nets the phases, so it shows less than their sum. Battery % is shared by all three inverters.</p>
+    </section>
+
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title">Figures</h2>
+        <a href="#" id="csv" class="button" download>Download CSV</a>
+      </div>
+      <div class="scroll table-box"><table id="table"></table></div>
+      <p class="note" id="table-note"></p>
+    </section>
+  </main>
+
+  <script src="vendor/uPlot.iife.min.js"></script>
+  <script src="common.js"></script>
+  <script src="balance.js"></script>
+</body>
+</html>
