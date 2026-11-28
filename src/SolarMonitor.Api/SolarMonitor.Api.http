@@ -7,3 +7,15 @@ Accept: application/json
 
 GET {{host}}/api/history?hours=24&bucketSeconds=120
 Accept: application/json
+
+###
+
+# One local day, per inverter, at 1-minute resolution
+GET {{host}}/api/history?from=2026-11-22&to=2026-11-22&bucketSeconds=60&perInverter=true
+Accept: application/json
+
+###
+
+# Energy per inverter per day; both dates inclusive
+GET {{host}}/api/daily?from=2026-11-15&to=2026-11-28
+Accept: application/json

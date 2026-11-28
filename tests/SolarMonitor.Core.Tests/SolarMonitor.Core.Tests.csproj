@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\SolarMonitor.Api\SolarMonitor.Api.csproj" />
     <ProjectReference Include="..\..\src\SolarMonitor.Core\SolarMonitor.Core.csproj" />
     <ProjectReference Include="..\..\src\SolarMonitor.Poller\SolarMonitor.Poller.csproj" />
   </ItemGroup>
