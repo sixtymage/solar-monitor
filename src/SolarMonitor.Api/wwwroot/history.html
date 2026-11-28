@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar Monitor · History</title>
+  <link rel="stylesheet" href="vendor/uPlot.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Solar</h1>
+    <nav><a href="./">Now</a><a href="history.html" aria-current="page">History</a><a href="balance.html" data-keep-range>Balance</a></nav>
+    <span id="status" class="status"></span>
+  </header>
+
+  <main>
+    <form class="filters" id="filters" aria-label="Date range and inverter">
+      <div class="presets" role="group" aria-label="Presets">
+        <button type="button" data-preset="today">Today</button>
+        <button type="button" data-preset="yesterday">Yesterday</button>
+        <button type="button" data-preset="7">7 days</button>
+        <button type="button" data-preset="30">30 days</button>
+        <button type="button" data-preset="month">This month</button>
+        <button type="button" data-preset="year">This year</button>
+      </div>
+      <label>From <input type="date" id="from" required></label>
+      <label>To <input type="date" id="to" required></label>
+      <div class="presets" role="group" aria-label="Inverter" id="scope"></div>
+      <div class="presets" role="group" aria-label="Chart" id="chartmode">
+        <button type="button" data-mode="bars">Bars</button>
+        <button type="button" data-mode="lines">Lines</button>
+      </div>
+    </form>
+
+    <section class="tiles" aria-label="Totals for the period" id="totals">
+      <article class="tile pv"><h2>Solar</h2><p class="big" id="pv">–</p><p class="sub" id="pv-sub"></p></article>
+      <article class="tile load"><h2>House</h2><p class="big" id="load">–</p><p class="sub" id="load-sub"></p></article>
+      <article class="tile grid"><h2 id="grid-label">Grid</h2><p class="big" id="grid">–</p><p class="sub" id="grid-sub"></p></article>
+      <article class="tile batt"><h2>Battery</h2><p class="big" id="soc">–</p><p class="sub" id="batt-sub"></p></article>
+    </section>
+
+    <section class="card chart-card" aria-labelledby="chart-title" id="chart-card">
+      <h2 id="chart-title">–</h2>
+      <div class="legend" id="barlegend" role="group" aria-label="Series" hidden></div>
+      <div id="bars" class="hchart" hidden></div>
+      <div id="chart"></div>
+      <div id="socchart"></div>
+      <p class="note" id="chart-note"></p>
+      <div class="tooltip" id="tip" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="phases-title">
+      <h2 id="phases-title">Per inverter</h2>
+      <div class="scroll"><table id="phases"></table></div>
+      <p class="note">kWh for the period. Click names to combine inverters, as with the buttons above. Grid figures are each phase's own, not netted; battery % is shared by all three inverters.</p>
+    </section>
+
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title">Per day</h2>
+        <a href="#" id="csv" class="button" download>Download CSV</a>
+      </div>
+      <div class="scroll table-box"><table id="table"></table></div>
+      <p class="note" id="table-note"></p>
+    </section>
+  </main>
+
+  <script src="vendor/uPlot.iife.min.js"></script>
+  <script src="common.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>
